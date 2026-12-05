@@ -1,0 +1,57 @@
+# Build the static site and publish it to GitHub Pages on every push to main.
+# One-time setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
+# Optional repository variable (Settings > Secrets and variables > Actions > Variables):
+#   SITE_URL   the address the site is served from, if not https://bezperson.github.io (canonical links, social cards)
+#   GA_ID      Google Analytics 4 measurement ID (G-XXXXXXXXXX); without it the site has no analytics
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One deploy at a time; a newer push waits rather than racing the older one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+        env:
+          VITE_SITE_URL: ${{ vars.SITE_URL }}
+          VITE_GA_ID: ${{ vars.GA_ID }}
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/client
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

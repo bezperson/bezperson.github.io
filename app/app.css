@@ -1,0 +1,340 @@
+@import "tailwindcss";
+
+/* Fixel by MacPaw (SIL Open Font License, app/fonts/OFL.txt): Display for headings, Text for everything else. */
+@font-face {
+  font-family: "Fixel Display";
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/FixelDisplay-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fixel Display";
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/FixelDisplay-SemiBold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fixel Text";
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/FixelText-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fixel Text";
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/FixelText-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fixel Text";
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("./fonts/FixelText-SemiBold.woff2") format("woff2");
+}
+
+/* Warm paper, dark ink and one terracotta accent. Nothing else competes for attention. The accents are dark
+   enough for small text to clear WCAG AA (4.5:1) on every light surface here. */
+:root {
+  --bg: #faf7f2;
+  --bg-2: #f3eee6;
+  --surface: #ffffff;
+  --text: #1e1a17;
+  --muted: #6e665f;
+  --border: #e7e0d6;
+  --primary: #aa4b29;
+  --primary-soft: #f6e9e1;
+  --on-primary: #ffffff;
+  --sage: #476b4e;
+  --sage-soft: #e6eee5;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+}
+
+@theme {
+  --font-sans: "Fixel Text", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fixel Display", "Fixel Text", ui-sans-serif, system-ui, sans-serif;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+/* In the base layer so a component can still switch it off or reshape it with a utility. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  /* ---------- Type ---------- */
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .display em {
+    font-style: normal;
+    color: var(--primary);
+  }
+
+  .lead {
+    font-size: clamp(1.075rem, 0.98rem + 0.4vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  /* ---------- Buttons ---------- */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 3.25rem;
+    padding: 0 1.6rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 16px;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+    cursor: pointer;
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+  .btn-primary:hover {
+    background: color-mix(in srgb, var(--primary) 85%, black);
+  }
+  .btn-ghost {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+  }
+  .btn-ghost:hover {
+    border-color: var(--text);
+  }
+  .btn .arrow {
+    transition: transform 0.3s var(--ease-out-soft);
+  }
+  .btn:hover .arrow {
+    transform: translateX(2px);
+  }
+
+  /* ---------- Surfaces ---------- */
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    padding: 0.85rem 1rem;
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .field::placeholder {
+    color: color-mix(in srgb, var(--muted) 70%, transparent);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 14%, transparent);
+  }
+  .field[aria-invalid="true"] {
+    border-color: #c23434;
+    box-shadow: 0 0 0 4px rgb(194 52 52 / 0.12);
+  }
+}
+
+/* ---------- Live dot ---------- */
+
+.live-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--primary);
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: pulse-out 1.6s ease-out infinite;
+}
+@keyframes pulse-out {
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+/* ---------- Bits that come and go ---------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.6s var(--ease-out-soft) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+@keyframes fly-away {
+  to {
+    opacity: 0;
+    transform: translate(30px, -100px) scale(0.7);
+  }
+}
+.fly-away {
+  animation: fly-away 0.8s var(--ease-out-soft) forwards;
+}
+
+/* Fades blocks up into place the first time they scroll into view (app/components/reveal.tsx). */
+.reveal[data-reveal="waiting"] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.reveal[data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.8s var(--ease-out-soft),
+    transform 0.8s var(--ease-out-soft);
+}
+
+/* The certificate viewer */
+dialog.viewer {
+  max-width: none;
+  max-height: none;
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+dialog.viewer::backdrop {
+  background: rgb(20 17 15 / 0.88);
+}
+dialog.viewer[open] {
+  animation: rise 0.35s var(--ease-out-soft);
+}
+
+/* --edge is the gap between the screen edge and the content column: the side padding, plus whatever the
+   max-w-6xl (72rem) column leaves free on wide screens. */
+:root {
+  --edge: max(1.25rem, calc(50vw - 36rem + 1.25rem));
+}
+@media (min-width: 640px) {
+  :root {
+    --edge: max(2rem, calc(50vw - 36rem + 2rem));
+  }
+}
+
+/* A strip that starts at the content's left edge and runs off the right edge of the screen. */
+.bleed {
+  margin-inline: calc(50% - 50vw);
+  padding-inline: var(--edge);
+  scroll-padding-inline: var(--edge);
+}
+
+/* A hero panel: edge to edge on phones; on wide screens it keeps its left edge in the grid, runs off the right
+   edge of the screen, and its contents still end where the page's content does. */
+.bleed-panel {
+  margin-inline: calc(var(--edge) * -1);
+  padding: 2.25rem var(--edge);
+}
+@media (min-width: 1024px) {
+  .bleed-panel {
+    margin-left: 0;
+    padding: 2.75rem var(--edge) 2.75rem 2.75rem;
+    border-radius: 32px 0 0 32px;
+  }
+}
+
+/* Horizontal strips that scroll without a visible scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
